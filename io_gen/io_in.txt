@@ -1,0 +1,10 @@
+top clk 6
+top rst_n 6
+top static_wen_group_mux 6
+top static_ren_group_mux 6
+top static_addr_group_mux[13:0] 6
+top static_wdata_group_mux[31:0] 6
+top scan_id_group_mux 6
+top is_scan_pin 6
+top static_rdata_group_mux[31:0] 6
+top static_ready_group_mux 6
