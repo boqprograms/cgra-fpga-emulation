@@ -67,7 +67,16 @@ module for_test(
         .static_wdata_A(static_wdata_A),
         .static_rdata_A(static_rdata_A),
         .static_ready_A(static_ready_A),
-        .scan_id_A(scan_id_A)
+        .scan_id_A(scan_id_A),
+
+        // Unused group interfaces.
+        .static_wen_B(), .static_ren_B(),
+        .static_addr_B(), .static_wdata_B(),
+        .static_rdata_B(32'b0), .static_ready_B(1'b0), .scan_id_B(),
+        .static_wen_C(), .static_ren_C(),
+        .static_addr_C(), .static_wdata_C(),
+        .static_rdata_C(32'b0), .static_ready_C(1'b0), .scan_id_C(),
+        .static_config_clk()
     );
 
     // group A

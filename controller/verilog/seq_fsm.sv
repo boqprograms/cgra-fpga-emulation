@@ -190,4 +190,4 @@ module seq_fsm (
     end
 
 
-endmodule;
+endmodule
