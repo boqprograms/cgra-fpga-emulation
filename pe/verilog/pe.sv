@@ -29,58 +29,42 @@ module pe
 
     assign packet_out   =   held_packet;
 
-    // parameter Sig width = Word length of fraction field of floating-point numbers a, b, and z
-    // parameter exp width = Word length of biased exponent of floating-point numbers a, b, and z
-    // sig_width = 10 and exp_width = 5 for 16 bit fp
-    // parameter default ieee_compliance = 0 => No support for NaNs and denormals; NaNs are considered infinities and denormals are considered zeros
+    // FPGA IP: FP16, zero latency, NonBlocking flow control.
+    // All operands are continuously valid; the PE captures results itself.
+    fp16_addsub addSubUnit (
+        .aclk(clk),
+        .s_axis_a_tvalid(1'b1),
+        .s_axis_a_tdata(held_packet.PE_PACKET.selected_a),
+        .s_axis_b_tvalid(1'b1),
+        .s_axis_b_tdata(held_packet.PE_PACKET.selected_b),
+        .s_axis_operation_tvalid(1'b1),
+        .s_axis_operation_tdata({7'b0, add_or_sub_func}),
+        .m_axis_result_tvalid(),
+        .m_axis_result_tdata(add_sub_unit_result)
+    );
 
+    // Preserve the existing MAC operand: c comes from prev_result.
+    fp16_fma macUnit (
+        .aclk(clk),
+        .s_axis_a_tvalid(1'b1),
+        .s_axis_a_tdata(held_packet.PE_PACKET.selected_a),
+        .s_axis_b_tvalid(1'b1),
+        .s_axis_b_tdata(held_packet.PE_PACKET.selected_b),
+        .s_axis_c_tvalid(1'b1),
+        .s_axis_c_tdata(held_packet.PE_PACKET.prev_result),
+        .m_axis_result_tvalid(),
+        .m_axis_result_tdata(mac_result)
+    );
 
-    DW_fp_addsub #(
-                .ieee_compliance(3),
-                .sig_width(10), 
-                .exp_width(5) 
-                ) 
-                addSubUnit (
-                    .a(held_packet.PE_PACKET.selected_a),
-                    .b(held_packet.PE_PACKET.selected_b), 
-                    .rnd(`ROUNDING_PROTOCOL),
-                    .op(add_or_sub_func),
-                    .z(add_sub_unit_result), 
-                    .status() //Ignore flags
-                );
-
-
-    // (a * b) + c
-    DW_fp_mac #(    // Calls DW_fp_dp2
-                .ieee_compliance(1),
-                .sig_width(10),
-                .exp_width(5)
-                )
-                macUnit (   
-                    .a(held_packet.PE_PACKET.selected_a),
-                    .b(held_packet.PE_PACKET.selected_b), 
-                    .c(held_packet.PE_PACKET.prev_result),
-                    .rnd(`ROUNDING_PROTOCOL),
-                    .z(mac_result), 
-                    .status() //Ignore flags
-                );
-
-    // parameter en_ubr_flag Controls when the underflow before rounding (UBR) flag in status[6] is enabled
-    // default en_ubr_flag = 0 => The UBR status flag is disabled (the flag is always 0)
-    DW_fp_mult #(
-                .ieee_compliance(3),
-                .sig_width(10), 
-                .exp_width(5) 
-                )
-                multUnit (
-                    .a(held_packet.PE_PACKET.selected_a),
-                    .b(held_packet.PE_PACKET.selected_b), 
-                    .rnd(`ROUNDING_PROTOCOL),
-                    .z(mult_result), 
-                    .status() // Ignore flags
-                );
-
-
+    fp16_mult multUnit (
+        .aclk(clk),
+        .s_axis_a_tvalid(1'b1),
+        .s_axis_a_tdata(held_packet.PE_PACKET.selected_a),
+        .s_axis_b_tvalid(1'b1),
+        .s_axis_b_tdata(held_packet.PE_PACKET.selected_b),
+        .m_axis_result_tvalid(),
+        .m_axis_result_tdata(mult_result)
+    );
 
     // Input Selection
     always_comb begin
