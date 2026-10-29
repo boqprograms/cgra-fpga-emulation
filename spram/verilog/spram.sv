@@ -1,24 +1,21 @@
-// FPGA synchronous single-port RAM with active-high per-bit write enables.
-// Writes take priority over reads. Read data holds when no read is requested.
+// FPGA memory with masked writes.
 
 module spram 
 #( parameter  WIDTH = 64,
    parameter  SIZE  = 344
 )
 (
-   input                          clk,// inputs latched on posedge of clock
-   input                          rst_n, // asynch reset, active low
-   input                          wen,// 1 for write
-   input                          ren,// 1 for read
-   input  [$clog2(SIZE) - 1 : 0]  addr,//address to read or write to 
-   input  [WIDTH - 1 : 0]         wdata,// data to be written
-   input  [WIDTH - 1 : 0]         wmask,// data to be written mask
-   output logic [WIDTH - 1 : 0]   rdata,// data output
-   output reg                     ready //set to high after one clock cycle
+   input                          clk,
+   input                          rst_n,
+   input                          wen,
+   input                          ren,
+   input  [$clog2(SIZE) - 1 : 0]  addr,
+   input  [WIDTH - 1 : 0]         wdata,
+   input  [WIDTH - 1 : 0]         wmask,
+   output logic [WIDTH - 1 : 0]   rdata,
+   output reg                     ready
 );
-   // One BRAM-backed bit plane per mask bit preserves arbitrary bit writes.
-   // This favors interface compatibility over BRAM packing efficiency.
-   // Neither the memory nor its output is reset, allowing BRAM inference.
+   // BRAM storage.
    genvar bit_index;
    generate
       for (bit_index = 0; bit_index < WIDTH; bit_index = bit_index + 1) begin : g_bit_plane
@@ -34,7 +31,7 @@ module spram
       end
    endgenerate
 
-   // Preserve the original read acknowledgement pipeline.
+   // Read acknowledgement.
    reg ready_n1;
 
    always @(negedge clk or negedge rst_n) begin

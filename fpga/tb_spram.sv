@@ -48,7 +48,7 @@ module tb_spram;
         write_word(0, '0, 64'h1);
         read_check(0, 64'haabbccdddeadbeee);
         read_check(343, 64'hfedcba9876543210);
-        // Reset acknowledges no read, but does not erase BRAM contents.
+        // Check reset behavior.
         rst_n = 0; #1;
         if (ready !== 0) $fatal(1, "Reset did not clear ready");
         rst_n = 1;

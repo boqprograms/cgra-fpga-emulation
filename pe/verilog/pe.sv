@@ -29,8 +29,7 @@ module pe
 
     assign packet_out   =   held_packet;
 
-    // FPGA IP: FP16, zero latency, NonBlocking flow control.
-    // All operands are continuously valid; the PE captures results itself.
+    // FPGA floating-point units.
     fp16_addsub addSubUnit (
         .aclk(clk),
         .s_axis_a_tvalid(1'b1),
@@ -43,7 +42,6 @@ module pe
         .m_axis_result_tdata(add_sub_unit_result)
     );
 
-    // Preserve the existing MAC operand: c comes from prev_result.
     fp16_fma macUnit (
         .aclk(clk),
         .s_axis_a_tvalid(1'b1),
