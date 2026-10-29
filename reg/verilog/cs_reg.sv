@@ -1,3 +1,5 @@
+`include "sys_defs.svh"
+
 // control and status registers
 module cs_reg (
     input             clk,

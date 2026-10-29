@@ -1,3 +1,5 @@
+`include "sys_defs.svh"
+
 module cgra(
     // clock Inputs
     input logic rst_n,
