@@ -27,6 +27,11 @@ module controller(
     //////////////////////////////////////
 
     DATA_CHAIN_PACKET held_packet;
+    DATA_CHAIN_PACKET reset_packet;
+    logic [$bits(DATA_CHAIN_PACKET)-2:0] packet_state;
+    logic scan_tag;
+
+    assign held_packet = {scan_tag, packet_state};
     DATA_CHAIN_PACKET mmul_n_packet, elem_n_packet, seq_n_packet;
 
     logic   mmul_n_clear, elem_n_clear, seq_n_clear;
@@ -133,44 +138,28 @@ module controller(
     // Scan tag holds its value during reset.
     always_ff @(posedge clk) begin
         if (resetn)
-            held_packet.CONTROLLER_PACKET.input_packet_type <= n_packet.CONTROLLER_PACKET.input_packet_type;
+            scan_tag <= n_packet.CONTROLLER_PACKET.input_packet_type;
     end
 
+    always_comb begin
+        reset_packet = '0;
+        reset_packet.CONTROLLER_PACKET.overwritten_packet_type = `controller_packet_type;
+        reset_packet.CONTROLLER_PACKET.reset_asserted = 1'b1;
+        reset_packet.CONTROLLER_PACKET.func_type = `SEQ_FUNC;
+        reset_packet.CONTROLLER_PACKET.state = `SEQ_START_STATE;
+    end
+
+    // Controller state and outputs.
     always_ff @(posedge clk or negedge resetn) begin
-
-       if (~resetn) begin
-            
-            held_packet.CONTROLLER_PACKET.overwritten_packet_type   <=  `controller_packet_type;
-            held_packet.CONTROLLER_PACKET.done                      <=  1'b0;
-            held_packet.CONTROLLER_PACKET.reset_asserted            <=  1'b1;
-            held_packet.CONTROLLER_PACKET.func_type                 <=  `SEQ_FUNC;
-            held_packet.CONTROLLER_PACKET.state                     <=  `SEQ_START_STATE; 
-            held_packet.CONTROLLER_PACKET.target                    <=  '0; 
-            held_packet.CONTROLLER_PACKET.seq_write_only_target     <=  '0;
-            held_packet.CONTROLLER_PACKET.count                     <=  '0;
-            held_packet.CONTROLLER_PACKET.is_writeback              <=  '0;
-            held_packet.CONTROLLER_PACKET.reserved1                 <=  '0;
-
-            held_packet.CONTROLLER_PACKET.memory_write              <=  1'b0;            
-            held_packet.CONTROLLER_PACKET.write_address             <=  `MEMORY_SIZE'd0;
-            held_packet.CONTROLLER_PACKET.memory_read               <=  1'b0;
-            held_packet.CONTROLLER_PACKET.read_address              <=  `MEMORY_SIZE'd0;
-            held_packet.CONTROLLER_PACKET.pe_read                   <=  1'b0;
-
-            held_packet.CONTROLLER_PACKET.reserved2                 <=  '0;
-
-            clear                                                   <=  1'b1;
-            timer_enable                                            <=  1'b0;
-
-        end else begin  // go to next packet
-            
-            held_packet[$bits(DATA_CHAIN_PACKET)-2:0] <= n_packet[$bits(DATA_CHAIN_PACKET)-2:0];
-            
-            clear                                                   <=  n_clear;
-            timer_enable                                            <=  n_timer_enable;
-
+        if (!resetn) begin
+            packet_state <= reset_packet[$bits(DATA_CHAIN_PACKET)-2:0];
+            clear <= 1'b1;
+            timer_enable <= 1'b0;
+        end else begin
+            packet_state <= n_packet[$bits(DATA_CHAIN_PACKET)-2:0];
+            clear <= n_clear;
+            timer_enable <= n_timer_enable;
         end
-
     end
 
     //////////////////////////////////////
