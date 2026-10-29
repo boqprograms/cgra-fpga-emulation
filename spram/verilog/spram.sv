@@ -1,5 +1,5 @@
-// wrapper of sram, same cycle read and write with low enough clock speed
-// inputs latched at posedge of clock, should pass in ~clk as input
+// FPGA synchronous single-port RAM with active-high per-bit write enables.
+// Writes take priority over reads. Read data holds when no read is requested.
 
 module spram 
 #( parameter  WIDTH = 64,
@@ -16,26 +16,26 @@ module spram
    output logic [WIDTH - 1 : 0]   rdata,// data output
    output reg                     ready //set to high after one clock cycle
 );
+   // One BRAM-backed bit plane per mask bit preserves arbitrary bit writes.
+   // This favors interface compatibility over BRAM packing efficiency.
+   // Neither the memory nor its output is reset, allowing BRAM inference.
+   genvar bit_index;
+   generate
+      for (bit_index = 0; bit_index < WIDTH; bit_index = bit_index + 1) begin : g_bit_plane
+         (* ram_style = "block" *) reg mem [0:SIZE-1];
+         always @(posedge clk) begin
+            if (wen) begin
+               if (wmask[bit_index])
+                  mem[addr] <= wdata[bit_index];
+            end else if (ren) begin
+               rdata[bit_index] <= mem[addr];
+            end
+         end
+      end
+   endgenerate
+
+   // Preserve the original read acknowledgement pipeline.
    reg ready_n1;
-   TS1N65LPLL344X64M4 sram_inst1( 
-      .AWT(1'b0),
-	   .CLK(clk),//gets read at posedge clock 
-      .CEB(!(ren | wen)),
-      .WEB(!wen),
-      .A(addr), 
-      .D(wdata), 
-      .BWEB(~wmask),
-	   .Q(rdata),
-	   .TSEL(2'b01),
-
-      .BIST('0),
-      .CEBM('1),//disregard, for built in self test
-      .WEBM('1),
-      .AM('0), 
-      .DM('0), 
-      .BWEBM('0)
-   );
-
 
    always @(negedge clk or negedge rst_n) begin
       if(!rst_n) begin
