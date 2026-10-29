@@ -48,36 +48,15 @@ module for_test(
         .scan_load_chain(scan_load_chain)
     );
 
-    group_mux group_mux_inst(
-         // Inputs & outputs to the pads
-         .scan_id(scan_id),
-
-         // To the group mux
-        .static_wen(static_wen),
-        .static_ren(static_ren),
-        .static_addr(static_addr),
-        .static_wdata(static_wdata),
-        .static_rdata(static_rdata),
-        .static_ready(static_ready),
-
-         // To group A
-        .static_wen_A(static_wen_A),
-        .static_ren_A(static_ren_A),
-        .static_addr_A(static_addr_A),
-        .static_wdata_A(static_wdata_A),
-        .static_rdata_A(static_rdata_A),
-        .static_ready_A(static_ready_A),
-        .scan_id_A(scan_id_A),
-
-        // Unused group interfaces.
-        .static_wen_B(), .static_ren_B(),
-        .static_addr_B(), .static_wdata_B(),
-        .static_rdata_B(32'b0), .static_ready_B(1'b0), .scan_id_B(),
-        .static_wen_C(), .static_ren_C(),
-        .static_addr_C(), .static_wdata_C(),
-        .static_rdata_C(32'b0), .static_ready_C(1'b0), .scan_id_C(),
-        .static_config_clk()
-    );
+    // FPGA emulation includes group A only.
+    wire select_A = (static_addr[19:18] == 2'b00);
+    assign static_wen_A = select_A & static_wen;
+    assign static_ren_A = select_A & static_ren;
+    assign static_addr_A = select_A ? static_addr : 20'b0;
+    assign static_wdata_A = select_A ? static_wdata : 32'b0;
+    assign static_rdata = select_A ? static_rdata_A : 32'b0;
+    assign static_ready = select_A ? static_ready_A : 1'b0;
+    assign scan_id_A = scan_id;
 
     // group A
     cgra cgra(

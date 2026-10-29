@@ -35,10 +35,19 @@ module fpga_top (
             reset_sync <= {reset_sync[0], 1'b1};
     end
 
+    // Synchronize the external configuration pulse.
+    (* ASYNC_REG = "TRUE" *) reg [1:0] config_sync;
+    always @(posedge clk_core or negedge core_rst_n) begin
+        if (!core_rst_n)
+            config_sync <= 2'b00;
+        else
+            config_sync <= {config_sync[0], is_scan_pin};
+    end
+
     for_test u_design (
         .rst_n(core_rst_n),
         .clk_i(clk_core),
-        .is_scan_pin(is_scan_pin),
+        .is_scan_pin(config_sync[1]),
         .scan_id(scan_id),
         .scan_phi(scan_phi),
         .scan_phi_bar(scan_phi_bar),

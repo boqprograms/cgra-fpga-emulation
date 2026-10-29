@@ -8,8 +8,8 @@ module syn_pulse_gen (
     output reg  id_valid
 );
 
-   reg scan_id_d;
-   reg scan_id_2d;
+   (* ASYNC_REG = "TRUE" *) reg scan_id_d;
+   (* ASYNC_REG = "TRUE" *) reg scan_id_2d;
    reg id_hold;
    reg id_hold_w;
 
