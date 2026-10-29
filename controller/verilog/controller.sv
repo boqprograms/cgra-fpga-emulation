@@ -130,11 +130,16 @@ module controller(
 
     end
 
+    // Scan tag holds its value during reset.
+    always_ff @(posedge clk) begin
+        if (resetn)
+            held_packet.CONTROLLER_PACKET.input_packet_type <= n_packet.CONTROLLER_PACKET.input_packet_type;
+    end
+
     always_ff @(posedge clk or negedge resetn) begin
 
        if (~resetn) begin
             
-            held_packet.CONTROLLER_PACKET.input_packet_type         <=  held_packet.CONTROLLER_PACKET.input_packet_type;
             held_packet.CONTROLLER_PACKET.overwritten_packet_type   <=  `controller_packet_type;
             held_packet.CONTROLLER_PACKET.done                      <=  1'b0;
             held_packet.CONTROLLER_PACKET.reset_asserted            <=  1'b1;
@@ -159,7 +164,7 @@ module controller(
 
         end else begin  // go to next packet
             
-            held_packet                                             <=  n_packet;
+            held_packet[$bits(DATA_CHAIN_PACKET)-2:0] <= n_packet[$bits(DATA_CHAIN_PACKET)-2:0];
             
             clear                                                   <=  n_clear;
             timer_enable                                            <=  n_timer_enable;
