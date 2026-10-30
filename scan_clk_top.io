@@ -288,3 +288,4 @@
     (pin name="clk_i" offset=70.00 layer=6 width=0.2000 depth=0.4000 )
     )
 )
+

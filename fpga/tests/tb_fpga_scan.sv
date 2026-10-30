@@ -195,3 +195,4 @@ module tb_fpga_scan;
         $fatal(1, "Test timeout in phase %0d", phase);
     end
 endmodule
+

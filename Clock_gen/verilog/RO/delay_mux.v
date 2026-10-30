@@ -34,3 +34,4 @@ module delay_mux(clk_inv, osc_sel, clk_osc);
     );
 
 endmodule
+

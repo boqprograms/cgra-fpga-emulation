@@ -26,3 +26,4 @@ set_clock_groups -asynchronous \
     -group [get_clocks scan_load_chip]
 set_false_path -from [get_ports {scan_data_in scan_load_chain scan_id rst_n is_scan_pin}]
 set_false_path -to [get_ports scan_data_out]
+

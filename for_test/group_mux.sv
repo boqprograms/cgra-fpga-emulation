@@ -130,3 +130,4 @@ assign static_ready =
       sel_clk? 1'b1 :
                1'b0;
 endmodule
+

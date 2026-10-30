@@ -57,3 +57,4 @@ module fpga_top (
         .scan_load_chain(scan_load_chain)
     );
 endmodule
+

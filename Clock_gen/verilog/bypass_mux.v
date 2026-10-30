@@ -30,3 +30,4 @@ module bypass_mux(clk_div, clk_i, bypass_i, rstn_i, clk_o,slow_clk_o);
 end
 
 endmodule
+

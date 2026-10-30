@@ -943,3 +943,4 @@ module group_scan_mem_reg_if ( clk, rst_n, static_wen_group_mux,
         scan_id_group_mux), .id_valid(id_valid) );
 endmodule
 
+

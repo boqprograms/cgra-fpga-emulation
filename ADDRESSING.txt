@@ -39,3 +39,4 @@ The IO pin can be pulsed multiple times to instead force the status to be the co
 - 3 single port SRAMs
 - 344 words each
 - word width is 64 bits
+

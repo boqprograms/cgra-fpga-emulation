@@ -39,3 +39,4 @@ module syn_pulse_gen (
    end
 
 endmodule
+

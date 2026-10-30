@@ -39,3 +39,4 @@ The inherited Makefile is for existing reference utilities, not a Vivado build e
 9. Validate configuration readback, memory transfers, arithmetic, and matrix workloads on the board.
 
 Do not substitute integer operators for FP16 arithmetic. Multicycle arithmetic replacements require corresponding control/dataflow changes.
+
