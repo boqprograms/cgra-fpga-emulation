@@ -15,7 +15,6 @@ module tb_scan_core;
     integer trial;
     block_scan dut (.*);
 
-    // Vary pin phase and spacing independently of the 10 ns core period.
     task automatic settle;
         integer delay_ns;
         begin
@@ -59,7 +58,6 @@ module tb_scan_core;
             scan_load_chain = 1; settle;
             scan_phi = 1; settle;
             scan_phi = 0; settle;
-            // Exercise both capture sequences used by the full-system tests.
             if (trial[0]) begin scan_load_chain = 0; settle; end
             scan_phi_bar = 1; settle;
             scan_phi_bar = 0; settle;

@@ -14,8 +14,6 @@ module block_scan (
     input wire scan_load_chip,
     input wire scan_load_chain
 );
-    // At 100 MHz, allow >=100 ns for each pin level, setup, and phase gap.
-    // Hold data/load_chain around phi; wait after load_chip before toggling scan_id.
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [4:0] scan_meta;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [4:0] scan_sync;
     reg phi_prev, phi_bar_prev, load_chip_prev;
@@ -26,7 +24,6 @@ module block_scan (
     wire phi_bar_rise = scan_sync[3] & ~phi_bar_prev;
     wire load_chip_rise = scan_sync[1] & ~load_chip_prev;
 
-    // Only the first synchronizer stage sees the asynchronous scan pins.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             scan_meta <= 0;
@@ -38,7 +35,6 @@ module block_scan (
         end
     end
 
-    // Preserve the two-phase scan sequence using core-clock enables.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             phi_prev <= 0;

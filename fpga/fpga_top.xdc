@@ -14,8 +14,6 @@ set_property PACKAGE_PIN J9 [get_ports is_scan_pin]
 set_property IOSTANDARD LVCMOS33 [get_ports {scan_* rst_n is_scan_pin}]
 set_property PULLDOWN TRUE [get_ports {scan_load_chain scan_load_chip scan_phi scan_phi_bar scan_data_in rst_n scan_id is_scan_pin}]
 
-# Scan pins enter synchronizers; all scan registers use the core clock.
-# Internal synchronizer stages and scan-to-core transfers remain timed.
 set_false_path -from [get_ports {scan_phi scan_phi_bar scan_load_chip scan_data_in scan_load_chain scan_id rst_n is_scan_pin}]
 set_false_path -to [get_ports scan_data_out]
 
