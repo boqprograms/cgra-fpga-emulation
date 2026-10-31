@@ -31,8 +31,6 @@ module for_test(
     reg  scan_id_A;
 
     block_scan block_scan_inst (
-        .clk(clk_i),
-        .rst_n(rst_n),
         // Inputs & outputs to the group mux
         .static_wen(static_wen),
         .static_ren(static_ren),
