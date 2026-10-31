@@ -21,7 +21,7 @@ module tb_fpga_scan;
     logic [63:0] result_word;
     logic completed;
 
-    // Serial scan transport, LSB first with nonoverlapping phases.
+    // Scan transport.
     task automatic shift_frame(input logic [86:0] tx,
                                output logic [86:0] rx);
         rx = '0;
@@ -108,7 +108,6 @@ module tb_fpga_scan;
         write32(20'h02800, packet[95:64]);
         write32(20'h02400, packet[63:32]);
         write32(20'h02000, packet[31:0]);
-        // Configuration is sampled only on the generated core clock.
         @(negedge dut.clk_core); is_scan_pin = 1;
         repeat (3) @(negedge dut.clk_core);
         is_scan_pin = 0;
@@ -125,7 +124,7 @@ module tb_fpga_scan;
         write32(20'h02c00, 0);
 
         phase = 2;
-        // Controller enters first, followed by the sixteen PE packets.
+        // Configuration loading.
         config_packet = '0;
         config_packet.CONTROLLER_PACKET.input_packet_type = `controller_packet_type;
         config_packet.CONTROLLER_PACKET.func_type = `ELEMENT_FUNC;
@@ -145,7 +144,7 @@ module tb_fpga_scan;
             $fatal(1, "Configuration register readback mismatch");
 
         phase = 3;
-        // One final matrix block: A=1, B=2, expected elementwise sum=3.
+        // Matrix inputs.
         for (int row = 0; row < `N; row++) begin
             write64(0, BASE + row, 64'h3c003c003c003c00);
             write64(1, BASE + row, 64'h4000400040004000);
@@ -195,4 +194,5 @@ module tb_fpga_scan;
         $fatal(1, "Test timeout in phase %0d", phase);
     end
 endmodule
+
 

@@ -286,3 +286,4 @@ void initialize_c(const bool for_scan_chain, const int mem_size){
 
 #endif
 
+

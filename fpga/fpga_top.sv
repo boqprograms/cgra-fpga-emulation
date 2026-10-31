@@ -27,7 +27,7 @@ module fpga_top (
         .clk_in1_n(clk_in1_n)
     );
 
-    // Hold reset until the clock is stable, then release synchronously.
+    // Reset synchronization.
     always @(posedge clk_core or posedge reset_request) begin
         if (reset_request)
             reset_sync <= 2'b00;
@@ -35,7 +35,7 @@ module fpga_top (
             reset_sync <= {reset_sync[0], 1'b1};
     end
 
-    // Synchronize the external configuration pulse.
+    // Configuration synchronization.
     (* ASYNC_REG = "TRUE" *) reg [1:0] config_sync;
     always @(posedge clk_core or negedge core_rst_n) begin
         if (!core_rst_n)
@@ -57,4 +57,5 @@ module fpga_top (
         .scan_load_chain(scan_load_chain)
     );
 endmodule
+
 

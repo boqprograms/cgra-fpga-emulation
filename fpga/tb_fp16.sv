@@ -41,7 +41,6 @@ module tb_fp16;
         @(negedge clk);
         a = av; b = bv; c = cv;
         operation = {7'b0, subtract};
-        // Check before the next clock edge: these IPs must have zero latency.
         #2;
         if ({add_valid, mult_valid, fma_valid} !== 3'b111)
             $fatal(1, "Result valid missing; check IP latency and flow control");
@@ -54,13 +53,11 @@ module tb_fp16;
     endtask
 
     initial begin
-        // Exact FP16 values, covering both signs and operation selection.
-        // a=1.5, b=2, c=0.5: add=3.5, multiply=3, FMA=3.5.
+        // Arithmetic test cases.
         check_case(16'h3e00, 16'h4000, 16'h3800, 0,
                    16'h4300, 16'h4200, 16'h4300);
         check_case(16'h3e00, 16'h4000, 16'h3800, 1,
                    16'hb800, 16'h4200, 16'h4300);
-        // a=-2, b=0.5, c=1: add=-1.5, multiply=-1, FMA=0.
         check_case(16'hc000, 16'h3800, 16'h3c00, 0,
                    16'hbe00, 16'hbc00, 16'h0000);
         check_case(16'hc000, 16'h3800, 16'h3c00, 1,
@@ -73,4 +70,5 @@ module tb_fp16;
         $fatal(1, "Timeout");
     end
 endmodule
+
 

@@ -135,7 +135,7 @@ module controller(
 
     end
 
-    // Scan tag holds its value during reset.
+    // Scan tag storage.
     always_ff @(posedge clk) begin
         if (resetn)
             scan_tag <= n_packet.CONTROLLER_PACKET.input_packet_type;
@@ -216,6 +216,7 @@ module controller(
     );
 
 endmodule
+
 
 
 

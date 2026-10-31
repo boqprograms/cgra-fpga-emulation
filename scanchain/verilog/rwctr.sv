@@ -67,7 +67,6 @@ module rwctr(
    always @* begin
       scan_wen_w   = (request_valid) ? static_wen   : 0;
       scan_ren_w   = (request_valid) ? static_ren   : 0;
-      // Keep the bank and half-word selection until the read response arrives.
       scan_addr_w  = (request_valid) ? static_addr  : scan_addr;
       scan_wdata_w = (request_valid) ? static_wdata : 0;
    end
@@ -96,4 +95,5 @@ module rwctr(
    end
 
 endmodule
+
 

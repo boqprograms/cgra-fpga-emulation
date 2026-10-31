@@ -28,7 +28,7 @@ module tb_fpga_python_add;
     logic [63:0] result_word;
     logic completed;
 
-    // Serial scan transport, LSB first with nonoverlapping phases.
+    // Scan transport.
     task automatic shift_frame(input logic [86:0] tx,
                                output logic [86:0] rx);
         rx = '0;
@@ -115,7 +115,6 @@ module tb_fpga_python_add;
         write32(20'h02800, packet[95:64]);
         write32(20'h02400, packet[63:32]);
         write32(20'h02000, packet[31:0]);
-        // Configuration is sampled only on the generated core clock.
         @(negedge dut.clk_core); is_scan_pin = 1;
         repeat (3) @(negedge dut.clk_core);
         is_scan_pin = 0;
@@ -126,7 +125,7 @@ module tb_fpga_python_add;
         if (`N != 4 || `SIZE != 16 || $bits(DATA_CHAIN_PACKET) != 96)
             $fatal(1, "Python workload expects a 4x4 FP16 array and 96-bit packets");
 
-        // Exact FP16 words from the supplied cgra_basic_test.py matrices.
+        // Matrix inputs and expected results.
         a_words[0] = 64'h440048004a004c00;
         a_words[1] = 64'h4200470049804b80;
         a_words[2] = 64'h4000460049004b00;
@@ -145,7 +144,7 @@ module tb_fpga_python_add;
         wait (dut.core_rst_n === 1'b1);
         repeat (10) @(negedge dut.clk_core);
 
-        // Reset/default-register checks from the Python test.
+        // Register checks.
         phase = 2;
         write32(20'h02c00, 0);
         write32(20'h02800, 0);
@@ -158,7 +157,7 @@ module tb_fpga_python_add;
             if (value !== 0) $fatal(1, "Default config%0d readback failed", index);
         end
 
-        // A uses reversed columns; B uses reversed rows, as in the script.
+        // Memory loading.
         phase = 3;
         for (int index = 0; index < 4; index++) begin
             write64(0, BASE + index, a_words[index]);
@@ -184,7 +183,7 @@ module tb_fpga_python_add;
         config_packet.PE_PACKET.b_dir = NORTH;
         config_packet.PE_PACKET.use_original_values = 1;
         config_packet.PE_PACKET.use_immediate = 0;
-        config_packet.PE_PACKET.immediate = 16'h4900; // FP16 10.0, unused by ADD here.
+        config_packet.PE_PACKET.immediate = 16'h4900;
         for (int pe_index = 0; pe_index < `N * `N; pe_index++)
             load_packet(config_packet);
 
@@ -200,7 +199,6 @@ module tb_fpga_python_add;
         $display("Starting supplied Python workload: 4x4 FP16 elementwise A+B");
         write32(20'h02c00, 1);
         completed = 0;
-        // Like the Python test, allow a run interval before polling done.
         repeat (2000) @(negedge dut.clk_core);
         for (int poll = 0; poll < 5; poll++) begin
             read32(20'h03800, hi);
@@ -235,4 +233,5 @@ module tb_fpga_python_add;
         $fatal(1, "Test timeout in phase %0d", phase);
     end
 endmodule
+
 

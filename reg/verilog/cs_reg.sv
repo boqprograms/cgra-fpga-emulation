@@ -84,7 +84,7 @@ module cs_reg (
         end
     end
 
-    // Status capture has no asynchronous reset.
+    // Status capture.
     always @(posedge clk) begin
         if (rst_n) PE_status <= PE_status_core;
     end
@@ -189,4 +189,5 @@ module cs_reg (
 
 endmodule
 */
+
 
