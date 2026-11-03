@@ -1,0 +1,16 @@
+set test_dir [file dirname [file normalize [info script]]]
+set repo_root [file dirname [file dirname $test_dir]]
+set header_files [get_files -quiet *sys_defs.svh]
+set_property FILE_TYPE {Verilog Header} $header_files
+set_property IS_GLOBAL_INCLUDE false $header_files
+set include_dirs [get_property INCLUDE_DIRS [get_filesets sim_1]]
+lappend include_dirs $repo_root
+set_property INCLUDE_DIRS [lsort -unique $include_dirs] [get_filesets sim_1]
+set_property FILE_TYPE SystemVerilog [get_files *.sv]
+set test_file [file join $test_dir tb_fpga_binary_rows_mmul.sv]
+if {[llength [get_files -quiet $test_file]] == 0} {
+    add_files -fileset sim_1 -norecurse $test_file
+}
+set_property top tb_fpga_binary_rows_mmul [get_filesets sim_1]
+puts "Simulation top is tb_fpga_binary_rows_mmul. Run Behavioral Simulation, then Run All."
+
