@@ -162,6 +162,33 @@ def check_equal(got, expected, label):
         raise RuntimeError(f"{label}: got 0x{got:X}, expected 0x{expected:X}")
 
 
+def check_configuration(port, test):
+    port.reset(); time.sleep(0.1)
+    port.drive(rst_n=1); time.sleep(0.1)
+    port.write32(0x2C00, 0)
+    before = port.read32(0x3800)
+    print(f"Controller before configuration: 0x{before:08X}", flush=True)
+    for address, shift in ((0x2800, 64), (0x2400, 32), (0x2000, 0)):
+        expected = (test["controller"] >> shift) & 0xFFFFFFFF
+        port.write32(address, expected)
+        got = port.read32(address)
+        print(f"Config buffer 0x{address:04X}: got 0x{got:08X}, expected 0x{expected:08X}", flush=True)
+        check_equal(got, expected, "Configuration buffer")
+    port.ft.set_pins_low(1 << 6, D_DIR); time.sleep(0.1)
+    high = (port.ft.read_pins_low() >> 6) & 1
+    port.ft.set_pins_low(0, D_DIR); time.sleep(0.1)
+    low = (port.ft.read_pins_low() >> 6) & 1
+    print(f"FT232H D6 sampled high={high}, low={low} (expected 1, 0)", flush=True)
+    check_equal(high, 1, "D6 high")
+    check_equal(low, 0, "D6 low")
+    for i in range(3):
+        got = port.read32(0x3000 | (i << 10))
+        expected = (test["controller"] >> (32*i)) & 0xFFFFFFFF
+        print(f"Controller status{i}: got 0x{got:08X}, expected 0x{expected:08X}", flush=True)
+        check_equal(got, expected, f"Controller status{i}")
+    print("PASS: controller configuration accepted; computation was not started", flush=True)
+
+
 # FPGA workload.
 def run_test(port, test):
     port.reset(); time.sleep(0.1)
@@ -215,6 +242,7 @@ def main():
     ap.add_argument("--serial", help="FT232H serial number when multiple adapters are attached")
     ap.add_argument("--step-ms", type=float, default=1.0)
     ap.add_argument("--dry-run", action="store_true", help="Print stimulus without opening hardware")
+    ap.add_argument("--config-check", action="store_true", help="Check configuration buffers, D6, and controller without loading matrices")
     args = ap.parse_args()
     if args.step_ms < 0.1:
         ap.error("Use --step-ms >= 0.1 for this host-driven scan test")
@@ -240,7 +268,10 @@ def main():
                            initial_low=(0, D_DIR)) as ft:
         port = ScanPort(ft, step=args.step_ms / 1000)
         try:
-            run_test(port, test)
+            if args.config_check:
+                check_configuration(port, test)
+            else:
+                run_test(port, test)
         finally:
             port.reset()
             time.sleep(0.02)
