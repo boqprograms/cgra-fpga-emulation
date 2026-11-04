@@ -17,6 +17,25 @@ module fpga_top (
     wire reset_request = reset | ~locked;
     (* ASYNC_REG = "TRUE" *) reg [1:0] reset_sync;
     wire core_rst_n = reset_sync[1];
+    (* ASYNC_REG = "TRUE" *) reg [1:0] config_sync;
+
+`ifdef FPGA_CONFIG_ILA
+    wire debug_is_scan, debug_clear;
+    wire [95:0] debug_config, debug_chain_out, debug_status;
+
+    // Configuration debug capture.
+    ila_config u_ila_config (
+        .clk(clk_core),
+        .probe0(is_scan_pin),
+        .probe1(config_sync),
+        .probe2(debug_is_scan),
+        .probe3(core_rst_n),
+        .probe4(debug_clear),
+        .probe5(debug_config),
+        .probe6(debug_chain_out),
+        .probe7(debug_status)
+    );
+`endif
 
     // FPGA clock generation.
     clk_wiz_fpga u_clock (
@@ -36,7 +55,6 @@ module fpga_top (
     end
 
     // Configuration synchronization.
-    (* ASYNC_REG = "TRUE" *) reg [1:0] config_sync;
     always @(posedge clk_core or negedge core_rst_n) begin
         if (!core_rst_n)
             config_sync <= 2'b00;
@@ -55,6 +73,13 @@ module fpga_top (
         .scan_data_out(scan_data_out),
         .scan_load_chip(scan_load_chip),
         .scan_load_chain(scan_load_chain)
+`ifdef FPGA_CONFIG_ILA
+        ,.debug_is_scan(debug_is_scan)
+        ,.debug_clear(debug_clear)
+        ,.debug_config(debug_config)
+        ,.debug_chain_out(debug_chain_out)
+        ,.debug_status(debug_status)
+`endif
     );
 endmodule
 

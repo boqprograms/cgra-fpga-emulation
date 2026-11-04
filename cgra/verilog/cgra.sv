@@ -23,6 +23,13 @@ module cgra(
     //output logic slow_clk_o, 
     output reg [31:0] static_rdata_group_mux,
     output reg  static_ready_group_mux
+`ifdef FPGA_CONFIG_ILA
+    ,output wire debug_is_scan
+    ,output wire debug_clear
+    ,output wire [95:0] debug_config
+    ,output wire [95:0] debug_chain_out
+    ,output wire [95:0] debug_status
+`endif
 );
 
     // logic clk;
@@ -191,8 +198,16 @@ module cgra(
 
 
     DATA_CHAIN_PACKET packet_internal;
-
     wire clear_internal;
+
+`ifdef FPGA_CONFIG_ILA
+    assign debug_is_scan = is_scan;
+    assign debug_clear = clear_internal;
+    assign debug_config = PE_config;
+    assign debug_chain_out = packet_internal;
+    assign debug_status = PE_status_core;
+`endif
+
     wire writeback_internal;
 
 

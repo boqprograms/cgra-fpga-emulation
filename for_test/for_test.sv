@@ -12,6 +12,13 @@ module for_test(
     output reg scan_data_out,
     input scan_load_chip,
     input scan_load_chain
+`ifdef FPGA_CONFIG_ILA
+    ,output wire debug_is_scan
+    ,output wire debug_clear
+    ,output wire [95:0] debug_config
+    ,output wire [95:0] debug_chain_out
+    ,output wire [95:0] debug_status
+`endif
 
 );
     // block_scan
@@ -77,6 +84,13 @@ module for_test(
         // Outputs
         .static_rdata_group_mux(static_rdata_A),
         .static_ready_group_mux(static_ready_A)
+`ifdef FPGA_CONFIG_ILA
+        ,.debug_is_scan(debug_is_scan)
+        ,.debug_clear(debug_clear)
+        ,.debug_config(debug_config)
+        ,.debug_chain_out(debug_chain_out)
+        ,.debug_status(debug_status)
+`endif
     );
 
 endmodule 
