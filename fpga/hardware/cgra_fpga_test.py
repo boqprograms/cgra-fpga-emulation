@@ -181,6 +181,19 @@ def check_configuration(port, test):
     print(f"FT232H D6 sampled high={high}, low={low} (expected 1, 0)", flush=True)
     check_equal(high, 1, "D6 high")
     check_equal(low, 0, "D6 low")
+    print("Controller packet entered PE 0; shifting through the 16-PE chain next", flush=True)
+    for address, shift in ((0x2800, 64), (0x2400, 32), (0x2000, 0)):
+        expected = (test["pe"] >> shift) & 0xFFFFFFFF
+        port.write32(address, expected)
+        got = port.read32(address)
+        print(f"PE buffer 0x{address:04X}: got 0x{got:08X}, expected 0x{expected:08X}", flush=True)
+        check_equal(got, expected, "PE configuration buffer")
+    for i in range(16):
+        port.ft.set_pins_low(1 << 6, D_DIR); time.sleep(0.1)
+        check_equal((port.ft.read_pins_low() >> 6) & 1, 1, "D6 high")
+        port.ft.set_pins_low(0, D_DIR); time.sleep(0.1)
+        check_equal((port.ft.read_pins_low() >> 6) & 1, 0, "D6 low")
+        print(f"Configuration shift {i+2}/17 sent", flush=True)
     for i in range(3):
         got = port.read32(0x3000 | (i << 10))
         expected = (test["controller"] >> (32*i)) & 0xFFFFFFFF
