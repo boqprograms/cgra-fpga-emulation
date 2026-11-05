@@ -14,3 +14,4 @@ if {[llength [get_files -quiet $test_file]] == 0} {
 set_property top tb_fpga_python_mmul [get_filesets sim_1]
 puts "Simulation top is tb_fpga_python_mmul. Run Behavioral Simulation, then Run All."
 
+

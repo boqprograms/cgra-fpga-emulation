@@ -15,3 +15,4 @@ set_property top tb_fpga_scan [get_filesets sim_1]
 puts "Simulation top is tb_fpga_scan. Run Behavioral Simulation, then Run All."
 
 
+

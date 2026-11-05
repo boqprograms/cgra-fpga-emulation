@@ -28,3 +28,4 @@ set_false_path -from [get_ports {scan_data_in scan_load_chain scan_id rst_n is_s
 set_false_path -to [get_ports scan_data_out]
 
 
+

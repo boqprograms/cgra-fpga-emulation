@@ -20,3 +20,4 @@ set_property verilog_define $defines $design_sources
 generate_target all $ila_ip
 puts "Configuration ILA enabled. Rebuild synthesis, implementation, and bitstream."
 
+
