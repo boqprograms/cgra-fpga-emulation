@@ -162,9 +162,11 @@ def check_equal(got, expected, label):
         raise RuntimeError(f"{label}: got 0x{got:X}, expected 0x{expected:X}")
 
 
-def check_configuration(port, test):
+def check_configuration(port, test, pause_for_ila=False):
     port.reset(); time.sleep(0.1)
     port.drive(rst_n=1); time.sleep(0.1)
+    if pause_for_ila:
+        input("Reset released and core clock running. Refresh Vivado, arm the ILA, then press Enter here: ")
     port.write32(0x2C00, 0)
     before = port.read32(0x3800)
     print(f"Controller before configuration: 0x{before:08X}", flush=True)
@@ -256,7 +258,10 @@ def main():
     ap.add_argument("--step-ms", type=float, default=1.0)
     ap.add_argument("--dry-run", action="store_true", help="Print stimulus without opening hardware")
     ap.add_argument("--config-check", action="store_true", help="Check configuration buffers, D6, and controller without loading matrices")
+    ap.add_argument("--ila", action="store_true", help="Pause configuration diagnostic before capture and before asserting reset")
     args = ap.parse_args()
+    if args.ila and not args.config_check:
+        ap.error("Use --ila with --config-check")
     if args.step_ms < 0.1:
         ap.error("Use --step-ms >= 0.1 for this host-driven scan test")
     test = workload(args.case)
@@ -282,10 +287,12 @@ def main():
         port = ScanPort(ft, step=args.step_ms / 1000)
         try:
             if args.config_check:
-                check_configuration(port, test)
+                check_configuration(port, test, pause_for_ila=args.ila)
             else:
                 run_test(port, test)
         finally:
+            if args.ila:
+                input("Core clock remains running. Read/save the ILA capture, then press Enter to reset and close: ")
             port.reset()
             time.sleep(0.02)
     return 0
