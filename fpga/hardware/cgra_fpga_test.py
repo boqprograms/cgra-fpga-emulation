@@ -292,7 +292,8 @@ def main():
                 run_test(port, test)
         finally:
             if args.ila:
-                input("Core clock remains running. Read/save the ILA capture, then press Enter to reset and close: ")
+                while input("Core clock remains running. Read/save the ILA capture, then type close and press Enter to reset: ").strip().lower() != "close":
+                    print("Keeping the FPGA clock running for ILA capture.", flush=True)
             port.reset()
             time.sleep(0.02)
     return 0
