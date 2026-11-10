@@ -12,7 +12,7 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
     wire scan_data_out;
     fpga_top dut (.*);
 
-    localparam integer STEP = 250;
+    localparam integer STEP = 25;
     localparam integer INPUT_STRIDE = MULTIPLY ? 2 * `N - 1 : `N;
     localparam integer BLOCKS = `MEMORY_SIZE / INPUT_STRIDE;
     localparam integer OUTPUT_WORDS = BLOCKS * `N;
