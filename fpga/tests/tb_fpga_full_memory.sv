@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `include "sys_defs.svh"
 
-module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
+module tb_fpga_full_memory #(parameter bit MULTIPLY = 0, parameter bit SEQUENTIAL = 0);
     logic clk_in1_p = 0;
     wire clk_in1_n = ~clk_in1_p;
     always #1.666667 clk_in1_p = ~clk_in1_p;
@@ -15,9 +15,13 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
     localparam integer STEP = 25;
     localparam integer INPUT_STRIDE = MULTIPLY ? 2 * `N - 1 : `N;
     localparam integer BLOCKS = `MEMORY_SIZE / INPUT_STRIDE;
-    localparam integer OUTPUT_WORDS = BLOCKS * `N;
+    localparam integer OUTPUT_WORDS = SEQUENTIAL ? `MEMORY_SIZE : BLOCKS * `N;
+    localparam integer SEQ_FILL_TARGET = 2;
+    localparam integer SEQ_DRAIN_TARGET = 4;
+    localparam integer FINAL_READ_ADDRESS =
+        SEQUENTIAL ? `MEMORY_SIZE + 1 : BLOCKS * INPUT_STRIDE;
     localparam logic [31:0] FINAL_STATUS1 =
-        (OUTPUT_WORDS << 22) | ((BLOCKS * INPUT_STRIDE) << 12);
+        (OUTPUT_WORDS << 22) | (FINAL_READ_ADDRESS << 12);
     localparam logic [63:0] SENTINEL = 64'hbad0bad0bad0bad0;
     logic [63:0] a_words [0:`MEMORY_SIZE-1];
     logic [63:0] b_words [0:`MEMORY_SIZE-1];
@@ -128,10 +132,24 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
         repeat (3) @(negedge dut.clk_core);
     endtask
 
+    task automatic load_seq_vectors;
+        logic [15:0] sample;
+        for (int address = 0; address < `MEMORY_SIZE; address++) begin
+            a_words[address] = '0;
+            for (int lane = 0; lane < `N; lane++) begin
+                sample = 16'h800f + (address << 4) + (lane << 13);
+                b_words[address][16*lane +: 16] = sample;
+                expected_words[address][16*lane +: 16] = sample >> 4;
+            end
+        end
+    endtask
+
     initial begin
         if (`N != 4 || `SIZE != 16 || `MEMORY_SIZE != 344 || $bits(DATA_CHAIN_PACKET) != 96)
             $fatal(1, "Full-memory vectors require a 4x4 FP16 array with 344 words per bank");
-        if (MULTIPLY)
+        if (SEQUENTIAL)
+            load_seq_vectors();
+        else if (MULTIPLY)
             load_mmul_vectors();
         else
             load_elem_vectors();
@@ -169,6 +187,13 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
         config_packet.CONTROLLER_PACKET.state = MULTIPLY ? `MMUL_START_STATE : `ELEM_START_STATE;
         config_packet.CONTROLLER_PACKET.read_address = 0;
         config_packet.CONTROLLER_PACKET.write_address = 0;
+        if (SEQUENTIAL) begin
+            config_packet.CONTROLLER_PACKET.func_type = `SEQ_FUNC;
+            config_packet.CONTROLLER_PACKET.state = `SEQ_START_STATE;
+            // Include the BRAM read and registered PE output in the pipeline timing.
+            config_packet.CONTROLLER_PACKET.target = SEQ_FILL_TARGET;
+            config_packet.CONTROLLER_PACKET.seq_write_only_target = SEQ_DRAIN_TARGET;
+        end
         controller_config = config_packet;
         load_packet(config_packet);
 
@@ -183,6 +208,13 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
         config_packet.PE_PACKET.use_original_values = 1;
         config_packet.PE_PACKET.use_immediate = 0;
         config_packet.PE_PACKET.immediate = 16'h4900;
+        if (SEQUENTIAL) begin
+            // Feed B from the north and shift once at each of the four PE rows.
+            config_packet.PE_PACKET.op = LSR;
+            config_packet.PE_PACKET.use_original_values = 0;
+            config_packet.PE_PACKET.use_immediate = 1;
+            config_packet.PE_PACKET.immediate = 16'h0001;
+        end
         for (int pe_index = 0; pe_index < `N * `N; pe_index++)
             load_packet(config_packet);
 
@@ -195,7 +227,10 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
         end
 
         phase = 6;
-        $display("Starting full-memory workload (%0d matrix pairs)", BLOCKS);
+        if (SEQUENTIAL)
+            $display("Starting full-memory SEQ stream (%0d input words)", `MEMORY_SIZE);
+        else
+            $display("Starting full-memory workload (%0d matrix pairs)", BLOCKS);
         write32(20'h02c00, 1);
         completed = 0;
         repeat (2000) @(negedge dut.clk_core);
@@ -225,7 +260,11 @@ module tb_fpga_full_memory #(parameter bit MULTIPLY = 0);
                 checked_words++;
         end
         phase = 8;
-        $display("PASS: %0d matrix pairs, %0d FP16 results", BLOCKS, checked_words * 4);
+        if (SEQUENTIAL)
+            $display("PASS: SEQ checked %0d words (%0d shifted 16-bit values)",
+                     checked_words, checked_words * `N);
+        else
+            $display("PASS: %0d matrix pairs, %0d FP16 results", BLOCKS, checked_words * 4);
         #100; rst_n = 0;
         $finish;
     end
@@ -242,4 +281,8 @@ endmodule
 
 module tb_fpga_mmul_full_memory;
     tb_fpga_full_memory #(.MULTIPLY(1)) test();
+endmodule
+
+module tb_fpga_seq_full_memory;
+    tb_fpga_full_memory #(.SEQUENTIAL(1)) test();
 endmodule

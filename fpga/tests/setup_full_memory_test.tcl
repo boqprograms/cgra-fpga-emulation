@@ -1,5 +1,5 @@
-if {![info exists full_memory_case] || $full_memory_case ni {elem mmul}} {
-    error "Set full_memory_case to elem or mmul before sourcing this script."
+if {![info exists full_memory_case] || $full_memory_case ni {elem mmul seq}} {
+    error "Set full_memory_case to elem, mmul, or seq before sourcing this script."
 }
 set test_dir [file dirname [file normalize [info script]]]
 set repo_root [file dirname [file dirname $test_dir]]
