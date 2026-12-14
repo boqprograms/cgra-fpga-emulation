@@ -1,0 +1,563 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Thu Nov  5 01:03:44 2026
+| Host              : DOW1059P06 running 64-bit major release  (build 9200)
+| Command           : report_cdc -details -file N:/cgra-fpga-emulation/fpga/presentation_reports/cdc.rpt
+| Design            : fpga_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID      Severity  Count  Description
+------  --------  -----  -------------------------------------------------------
+CDC-1   Critical     87  1-bit unknown CDC circuitry
+CDC-3   Info         10  1-bit synchronized with ASYNC_REG property
+CDC-9   Info          3  Asynchronous reset synchronized with ASYNC_REG property
+CDC-13  Critical    348  1-bit CDC path on a non-FD primitive
+CDC-14  Critical      1  Multi-bit CDC path on a non-FD primitive
+CDC-15  Warning      20  Clock enable controlled CDC structure detected
+
+Source Clock: dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
+Destination Clock: clk_out1_clk_wiz_fpga
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                              Depth  Exception   Source (From)                                                                                                                                                                                                                       Destination (To)
+---  ------  --------  -------------------------------------------------------  -----  ----------  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  1  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/icn_cmd_en_temp_reg/C                                                                                                                                  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_en_1_reg[0]/D
+  2  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD2/icn_cmd_en_temp_reg/C                                                                                                                                  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD2/stat_reg_ld_reg[0]/D
+  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD3/icn_cmd_en_temp_reg/C                                                                                                                                  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD3/stat_reg_ld_reg[0]/D
+  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD4/icn_cmd_en_temp_reg/C                                                                                                                                  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD4/ctl_reg_en_1_reg[0]/D
+  5  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD5/icn_cmd_en_temp_reg/C                                                                                                                                  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD5/ctl_reg_en_1_reg[0]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected               0  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_14_15/DP/CLK     dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/gpr1.dout_i_reg[14]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected               0  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_14_15__0/DP/CLK  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/gpr1.dout_i_reg[15]/D
+  8  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/wrdata_rst_reg/C                                                                                                                                              dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rst_rd_reg1_reg/PRE
+  9  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/icn_cmd_en_temp_reg/C                                                                                                                              dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg_en_1_reg[0]/D
+ 10  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_STAT/icn_cmd_en_temp_reg/C                                                                                                                             dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_STAT/stat_reg_ld_reg[0]/D
+ 11  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/icn_cmd_en_reg[5]/C                                                                                                                                           dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/icn_cmd_en_5_temp_reg/D
+
+Source Clock: input port clock
+Destination Clock: clk_out1_clk_wiz_fpga
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                              Depth  Exception   Source (From)  Destination (To)
+---  ------  --------  -------------------------------------------------------  -----  ----------  -------------  --------------------------------------------------------------------------------
+  1  CDC-1   Critical  1-bit unknown CDC circuitry                                  0  False Path  is_scan_pin    config_sync_reg[0]/D
+  2  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  rst_n          reset_sync_reg[0]/CLR
+  3  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  scan_id        u_design/cgra/group_scan_mem_reg_if/syn_pulse_gen_inst/scan_id_d_reg/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive                         0  False Path  is_scan_pin    u_ila_config/inst/<hidden>/<hidden>/<hidden>
+  5  CDC-1   Critical  1-bit unknown CDC circuitry                                  0  False Path  is_scan_pin    u_ila_config/inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+  6  CDC-1   Critical  1-bit unknown CDC circuitry                                  0  False Path  is_scan_pin    u_ila_config/inst/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+
+Source Clock: scan_load_chip
+Destination Clock: clk_out1_clk_wiz_fpga
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                     Depth  Exception            Source (From)                                   Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -------------------  ----------------------------------------------  --------------------------------------------------------------------------
+  1  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/holding_reg/D
+  2  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[0]/CE
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[0]/D
+  4  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[1]/CE
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[1]/D
+  6  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[2]/CE
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[2]/D
+  8  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[3]/CE
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[3]/D
+ 10  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[4]/CE
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[4]/D
+ 12  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[5]/CE
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[5]/D
+ 14  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[6]/CE
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[6]/D
+ 16  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[7]/CE
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[7]/D
+ 18  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[8]/CE
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[8]/D
+ 20  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[9]/CE
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[9]/D
+ 22  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[10]/CE
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[10]/D
+ 24  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[11]/CE
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[11]/D
+ 26  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[12]/CE
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[12]/D
+ 28  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[13]/CE
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[13]/D
+ 30  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[13]_rep/CE
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[13]_rep/D
+ 32  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[13]_rep__0/CE
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_addr_reg[13]_rep__0/D
+ 34  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_ren_reg/D
+ 35  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[0]/D
+ 36  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[1]/D
+ 37  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[2]/D
+ 38  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[3]/D
+ 39  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[4]/D
+ 40  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[5]/D
+ 41  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[6]/D
+ 42  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[7]/D
+ 43  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[8]/D
+ 44  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[9]/D
+ 45  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[10]/D
+ 46  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[11]/D
+ 47  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[12]/D
+ 48  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[13]/D
+ 49  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[14]/D
+ 50  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[15]/D
+ 51  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[16]/D
+ 52  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[17]/D
+ 53  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[18]/D
+ 54  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[19]/D
+ 55  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[20]/D
+ 56  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[21]/D
+ 57  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[22]/D
+ 58  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[23]/D
+ 59  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[24]/D
+ 60  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[25]/D
+ 61  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[26]/D
+ 62  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[27]/D
+ 63  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[28]/D
+ 64  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[29]/D
+ 65  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[30]/D
+ 66  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wdata_reg[31]/D
+ 67  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/scan_wen_reg/D
+ 68  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[0]/CE
+ 69  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[1]/CE
+ 70  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[2]/CE
+ 71  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[3]/CE
+ 72  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[4]/CE
+ 73  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[5]/CE
+ 74  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[6]/CE
+ 75  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[7]/CE
+ 76  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[8]/CE
+ 77  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[9]/CE
+ 78  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[10]/CE
+ 79  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[11]/CE
+ 80  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[12]/CE
+ 81  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[13]/CE
+ 82  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[14]/CE
+ 83  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[15]/CE
+ 84  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[16]/CE
+ 85  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[17]/CE
+ 86  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[18]/CE
+ 87  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[19]/CE
+ 88  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[20]/CE
+ 89  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[21]/CE
+ 90  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[22]/CE
+ 91  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[23]/CE
+ 92  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[24]/CE
+ 93  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[25]/CE
+ 94  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[26]/CE
+ 95  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[27]/CE
+ 96  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[28]/CE
+ 97  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[29]/CE
+ 98  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[30]/CE
+ 99  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[31]/CE
+100  CDC-1   Critical  1-bit unknown CDC circuitry                         0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_ready_reg/D
+
+Source Clock: clk_out1_clk_wiz_fpga
+Destination Clock: dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                              Depth  Exception   Source (From)                                                                                                                                                                                                                       Destination (To)
+---  ------  --------  -------------------------------------------------------  -----  ----------  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected               0  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_14_15/DP/CLK     dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/gpr1.dout_i_reg[14]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected               0  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_14_15__0/DP/CLK  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/gpr1.dout_i_reg[15]/D
+  3  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/rddata_rst_reg/C                                                                                                                                              dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_6_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rst_rd_reg1_reg/PRE
+  4  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   2  False Path  dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_reg[0]/C                                                                                                                                       dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/ma_rst_1_reg/D
+
+Source Clock: scan_phi_bar
+Destination Clock: scan_load_chip
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                           Depth  Exception            Source (From)                                  Destination (To)
+---  ------  --------  ------------------------------------  -----  -------------------  ---------------------------------------------  -----------------------------------------------
+  1  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[2]/G   u_design/block_scan_inst/static_addr_reg[0]/D
+  2  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[3]/G   u_design/block_scan_inst/static_addr_reg[1]/D
+  3  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[4]/G   u_design/block_scan_inst/static_addr_reg[2]/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[5]/G   u_design/block_scan_inst/static_addr_reg[3]/D
+  5  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[6]/G   u_design/block_scan_inst/static_addr_reg[4]/D
+  6  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[7]/G   u_design/block_scan_inst/static_addr_reg[5]/D
+  7  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[8]/G   u_design/block_scan_inst/static_addr_reg[6]/D
+  8  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[9]/G   u_design/block_scan_inst/static_addr_reg[7]/D
+  9  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[10]/G  u_design/block_scan_inst/static_addr_reg[8]/D
+ 10  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[11]/G  u_design/block_scan_inst/static_addr_reg[9]/D
+ 11  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[12]/G  u_design/block_scan_inst/static_addr_reg[10]/D
+ 12  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[13]/G  u_design/block_scan_inst/static_addr_reg[11]/D
+ 13  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[14]/G  u_design/block_scan_inst/static_addr_reg[12]/D
+ 14  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[15]/G  u_design/block_scan_inst/static_addr_reg[13]/D
+ 15  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[16]/G  u_design/block_scan_inst/static_addr_reg[14]/D
+ 16  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[17]/G  u_design/block_scan_inst/static_addr_reg[15]/D
+ 17  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[18]/G  u_design/block_scan_inst/static_addr_reg[16]/D
+ 18  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[19]/G  u_design/block_scan_inst/static_addr_reg[17]/D
+ 19  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[20]/G  u_design/block_scan_inst/static_addr_reg[18]/D
+ 20  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[21]/G  u_design/block_scan_inst/static_addr_reg[19]/D
+ 21  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[1]/G   u_design/block_scan_inst/static_ren_reg[0]/D
+ 22  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[22]/G  u_design/block_scan_inst/static_wdata_reg[0]/D
+ 23  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[23]/G  u_design/block_scan_inst/static_wdata_reg[1]/D
+ 24  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[24]/G  u_design/block_scan_inst/static_wdata_reg[2]/D
+ 25  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[25]/G  u_design/block_scan_inst/static_wdata_reg[3]/D
+ 26  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[26]/G  u_design/block_scan_inst/static_wdata_reg[4]/D
+ 27  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[27]/G  u_design/block_scan_inst/static_wdata_reg[5]/D
+ 28  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[28]/G  u_design/block_scan_inst/static_wdata_reg[6]/D
+ 29  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[29]/G  u_design/block_scan_inst/static_wdata_reg[7]/D
+ 30  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[30]/G  u_design/block_scan_inst/static_wdata_reg[8]/D
+ 31  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[31]/G  u_design/block_scan_inst/static_wdata_reg[9]/D
+ 32  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[32]/G  u_design/block_scan_inst/static_wdata_reg[10]/D
+ 33  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[33]/G  u_design/block_scan_inst/static_wdata_reg[11]/D
+ 34  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[34]/G  u_design/block_scan_inst/static_wdata_reg[12]/D
+ 35  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[35]/G  u_design/block_scan_inst/static_wdata_reg[13]/D
+ 36  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[36]/G  u_design/block_scan_inst/static_wdata_reg[14]/D
+ 37  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[37]/G  u_design/block_scan_inst/static_wdata_reg[15]/D
+ 38  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[38]/G  u_design/block_scan_inst/static_wdata_reg[16]/D
+ 39  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[39]/G  u_design/block_scan_inst/static_wdata_reg[17]/D
+ 40  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[40]/G  u_design/block_scan_inst/static_wdata_reg[18]/D
+ 41  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[41]/G  u_design/block_scan_inst/static_wdata_reg[19]/D
+ 42  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[42]/G  u_design/block_scan_inst/static_wdata_reg[20]/D
+ 43  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[43]/G  u_design/block_scan_inst/static_wdata_reg[21]/D
+ 44  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[44]/G  u_design/block_scan_inst/static_wdata_reg[22]/D
+ 45  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[45]/G  u_design/block_scan_inst/static_wdata_reg[23]/D
+ 46  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[46]/G  u_design/block_scan_inst/static_wdata_reg[24]/D
+ 47  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[47]/G  u_design/block_scan_inst/static_wdata_reg[25]/D
+ 48  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[48]/G  u_design/block_scan_inst/static_wdata_reg[26]/D
+ 49  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[49]/G  u_design/block_scan_inst/static_wdata_reg[27]/D
+ 50  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[50]/G  u_design/block_scan_inst/static_wdata_reg[28]/D
+ 51  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[51]/G  u_design/block_scan_inst/static_wdata_reg[29]/D
+ 52  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[52]/G  u_design/block_scan_inst/static_wdata_reg[30]/D
+ 53  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[53]/G  u_design/block_scan_inst/static_wdata_reg[31]/D
+ 54  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[0]/G   u_design/block_scan_inst/static_wen_reg[0]/D
+
+Source Clock: clk_out1_clk_wiz_fpga
+Destination Clock: scan_phi
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                           Depth  Exception            Source (From)                                                          Destination (To)
+---  ------  --------  ------------------------------------  -----  -------------------  ---------------------------------------------------------------------  ----------------------------------------------
+  1  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[0]/C   u_design/block_scan_inst/scan_master_reg[54]/D
+  2  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[1]/C   u_design/block_scan_inst/scan_master_reg[55]/D
+  3  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[2]/C   u_design/block_scan_inst/scan_master_reg[56]/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[3]/C   u_design/block_scan_inst/scan_master_reg[57]/D
+  5  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[4]/C   u_design/block_scan_inst/scan_master_reg[58]/D
+  6  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[5]/C   u_design/block_scan_inst/scan_master_reg[59]/D
+  7  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[6]/C   u_design/block_scan_inst/scan_master_reg[60]/D
+  8  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[7]/C   u_design/block_scan_inst/scan_master_reg[61]/D
+  9  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[8]/C   u_design/block_scan_inst/scan_master_reg[62]/D
+ 10  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[9]/C   u_design/block_scan_inst/scan_master_reg[63]/D
+ 11  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[10]/C  u_design/block_scan_inst/scan_master_reg[64]/D
+ 12  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[11]/C  u_design/block_scan_inst/scan_master_reg[65]/D
+ 13  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[12]/C  u_design/block_scan_inst/scan_master_reg[66]/D
+ 14  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[13]/C  u_design/block_scan_inst/scan_master_reg[67]/D
+ 15  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[14]/C  u_design/block_scan_inst/scan_master_reg[68]/D
+ 16  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[15]/C  u_design/block_scan_inst/scan_master_reg[69]/D
+ 17  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[16]/C  u_design/block_scan_inst/scan_master_reg[70]/D
+ 18  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[17]/C  u_design/block_scan_inst/scan_master_reg[71]/D
+ 19  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[18]/C  u_design/block_scan_inst/scan_master_reg[72]/D
+ 20  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[19]/C  u_design/block_scan_inst/scan_master_reg[73]/D
+ 21  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[20]/C  u_design/block_scan_inst/scan_master_reg[74]/D
+ 22  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[21]/C  u_design/block_scan_inst/scan_master_reg[75]/D
+ 23  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[22]/C  u_design/block_scan_inst/scan_master_reg[76]/D
+ 24  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[23]/C  u_design/block_scan_inst/scan_master_reg[77]/D
+ 25  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[24]/C  u_design/block_scan_inst/scan_master_reg[78]/D
+ 26  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[25]/C  u_design/block_scan_inst/scan_master_reg[79]/D
+ 27  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[26]/C  u_design/block_scan_inst/scan_master_reg[80]/D
+ 28  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[27]/C  u_design/block_scan_inst/scan_master_reg[81]/D
+ 29  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[28]/C  u_design/block_scan_inst/scan_master_reg[82]/D
+ 30  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[29]/C  u_design/block_scan_inst/scan_master_reg[83]/D
+ 31  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[30]/C  u_design/block_scan_inst/scan_master_reg[84]/D
+ 32  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_rdata_reg[31]/C  u_design/block_scan_inst/scan_master_reg[85]/D
+ 33  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/cgra/group_scan_mem_reg_if/rwctr_inst/static_ready_reg/C      u_design/block_scan_inst/scan_master_reg[86]/D
+
+Source Clock: input port clock
+Destination Clock: scan_phi
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                           Depth  Exception   Source (From)    Destination (To)
+---  ------  --------  ------------------------------------  -----  ----------  ---------------  ----------------------------------------------
+  1  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[0]/D
+  2  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[1]/D
+  3  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[2]/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[3]/D
+  5  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[4]/D
+  6  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[5]/D
+  7  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[6]/D
+  8  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[7]/D
+  9  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[8]/D
+ 10  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[9]/D
+ 11  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[10]/D
+ 12  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[11]/D
+ 13  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[12]/D
+ 14  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[13]/D
+ 15  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[14]/D
+ 16  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[15]/D
+ 17  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[16]/D
+ 18  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[17]/D
+ 19  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[18]/D
+ 20  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[19]/D
+ 21  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[20]/D
+ 22  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[21]/D
+ 23  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[22]/D
+ 24  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[23]/D
+ 25  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[24]/D
+ 26  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[25]/D
+ 27  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[26]/D
+ 28  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[27]/D
+ 29  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[28]/D
+ 30  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[29]/D
+ 31  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[30]/D
+ 32  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[31]/D
+ 33  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[32]/D
+ 34  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[33]/D
+ 35  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[34]/D
+ 36  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[35]/D
+ 37  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[36]/D
+ 38  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[37]/D
+ 39  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[38]/D
+ 40  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[39]/D
+ 41  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[40]/D
+ 42  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[41]/D
+ 43  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[42]/D
+ 44  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[43]/D
+ 45  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[44]/D
+ 46  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[45]/D
+ 47  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[46]/D
+ 48  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[47]/D
+ 49  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[48]/D
+ 50  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[49]/D
+ 51  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[50]/D
+ 52  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[51]/D
+ 53  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[52]/D
+ 54  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[53]/D
+ 55  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[54]/D
+ 56  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[55]/D
+ 57  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[56]/D
+ 58  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[57]/D
+ 59  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[58]/D
+ 60  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[59]/D
+ 61  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[60]/D
+ 62  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[61]/D
+ 63  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[62]/D
+ 64  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[63]/D
+ 65  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[64]/D
+ 66  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[65]/D
+ 67  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[66]/D
+ 68  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[67]/D
+ 69  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[68]/D
+ 70  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[69]/D
+ 71  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[70]/D
+ 72  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[71]/D
+ 73  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[72]/D
+ 74  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[73]/D
+ 75  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[74]/D
+ 76  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[75]/D
+ 77  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[76]/D
+ 78  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[77]/D
+ 79  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[78]/D
+ 80  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[79]/D
+ 81  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[80]/D
+ 82  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[81]/D
+ 83  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[82]/D
+ 84  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[83]/D
+ 85  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[84]/D
+ 86  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[85]/D
+ 87  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  False Path  scan_load_chain  u_design/block_scan_inst/scan_master_reg[86]/D
+
+Source Clock: scan_load_chip
+Destination Clock: scan_phi
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                           Depth  Exception            Source (From)                                    Destination (To)
+---  ------  --------  ------------------------------------  -----  -------------------  -----------------------------------------------  ----------------------------------------------
+  1  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wen_reg[0]/G     u_design/block_scan_inst/scan_master_reg[0]/D
+  2  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_ren_reg[0]/G     u_design/block_scan_inst/scan_master_reg[1]/D
+  3  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[0]/G    u_design/block_scan_inst/scan_master_reg[2]/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[1]/G    u_design/block_scan_inst/scan_master_reg[3]/D
+  5  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[2]/G    u_design/block_scan_inst/scan_master_reg[4]/D
+  6  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[3]/G    u_design/block_scan_inst/scan_master_reg[5]/D
+  7  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[4]/G    u_design/block_scan_inst/scan_master_reg[6]/D
+  8  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[5]/G    u_design/block_scan_inst/scan_master_reg[7]/D
+  9  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[6]/G    u_design/block_scan_inst/scan_master_reg[8]/D
+ 10  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[7]/G    u_design/block_scan_inst/scan_master_reg[9]/D
+ 11  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[8]/G    u_design/block_scan_inst/scan_master_reg[10]/D
+ 12  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[9]/G    u_design/block_scan_inst/scan_master_reg[11]/D
+ 13  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[10]/G   u_design/block_scan_inst/scan_master_reg[12]/D
+ 14  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[11]/G   u_design/block_scan_inst/scan_master_reg[13]/D
+ 15  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[12]/G   u_design/block_scan_inst/scan_master_reg[14]/D
+ 16  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[13]/G   u_design/block_scan_inst/scan_master_reg[15]/D
+ 17  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[14]/G   u_design/block_scan_inst/scan_master_reg[16]/D
+ 18  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[15]/G   u_design/block_scan_inst/scan_master_reg[17]/D
+ 19  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[16]/G   u_design/block_scan_inst/scan_master_reg[18]/D
+ 20  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[17]/G   u_design/block_scan_inst/scan_master_reg[19]/D
+ 21  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[20]/D
+ 22  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[21]/D
+ 23  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[0]/G   u_design/block_scan_inst/scan_master_reg[22]/D
+ 24  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[1]/G   u_design/block_scan_inst/scan_master_reg[23]/D
+ 25  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[2]/G   u_design/block_scan_inst/scan_master_reg[24]/D
+ 26  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[3]/G   u_design/block_scan_inst/scan_master_reg[25]/D
+ 27  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[4]/G   u_design/block_scan_inst/scan_master_reg[26]/D
+ 28  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[5]/G   u_design/block_scan_inst/scan_master_reg[27]/D
+ 29  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[6]/G   u_design/block_scan_inst/scan_master_reg[28]/D
+ 30  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[7]/G   u_design/block_scan_inst/scan_master_reg[29]/D
+ 31  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[8]/G   u_design/block_scan_inst/scan_master_reg[30]/D
+ 32  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[9]/G   u_design/block_scan_inst/scan_master_reg[31]/D
+ 33  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[10]/G  u_design/block_scan_inst/scan_master_reg[32]/D
+ 34  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[11]/G  u_design/block_scan_inst/scan_master_reg[33]/D
+ 35  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[12]/G  u_design/block_scan_inst/scan_master_reg[34]/D
+ 36  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[13]/G  u_design/block_scan_inst/scan_master_reg[35]/D
+ 37  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[14]/G  u_design/block_scan_inst/scan_master_reg[36]/D
+ 38  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[15]/G  u_design/block_scan_inst/scan_master_reg[37]/D
+ 39  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[16]/G  u_design/block_scan_inst/scan_master_reg[38]/D
+ 40  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[17]/G  u_design/block_scan_inst/scan_master_reg[39]/D
+ 41  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[18]/G  u_design/block_scan_inst/scan_master_reg[40]/D
+ 42  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[19]/G  u_design/block_scan_inst/scan_master_reg[41]/D
+ 43  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[20]/G  u_design/block_scan_inst/scan_master_reg[42]/D
+ 44  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[21]/G  u_design/block_scan_inst/scan_master_reg[43]/D
+ 45  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[22]/G  u_design/block_scan_inst/scan_master_reg[44]/D
+ 46  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[23]/G  u_design/block_scan_inst/scan_master_reg[45]/D
+ 47  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[24]/G  u_design/block_scan_inst/scan_master_reg[46]/D
+ 48  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[25]/G  u_design/block_scan_inst/scan_master_reg[47]/D
+ 49  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[26]/G  u_design/block_scan_inst/scan_master_reg[48]/D
+ 50  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[27]/G  u_design/block_scan_inst/scan_master_reg[49]/D
+ 51  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[28]/G  u_design/block_scan_inst/scan_master_reg[50]/D
+ 52  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[29]/G  u_design/block_scan_inst/scan_master_reg[51]/D
+ 53  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[30]/G  u_design/block_scan_inst/scan_master_reg[52]/D
+ 54  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_wdata_reg[31]/G  u_design/block_scan_inst/scan_master_reg[53]/D
+ 55  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[54]/D
+ 56  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[55]/D
+ 57  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[56]/D
+ 58  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[57]/D
+ 59  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[58]/D
+ 60  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[59]/D
+ 61  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[60]/D
+ 62  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[61]/D
+ 63  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[62]/D
+ 64  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[63]/D
+ 65  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[64]/D
+ 66  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[65]/D
+ 67  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[66]/D
+ 68  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[67]/D
+ 69  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[68]/D
+ 70  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[69]/D
+ 71  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[70]/D
+ 72  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[71]/D
+ 73  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[72]/D
+ 74  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[73]/D
+ 75  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[74]/D
+ 76  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[75]/D
+ 77  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[76]/D
+ 78  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[77]/D
+ 79  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[78]/D
+ 80  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[79]/D
+ 81  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[80]/D
+ 82  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[81]/D
+ 83  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[82]/D
+ 84  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[83]/D
+ 85  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[18]/G   u_design/block_scan_inst/scan_master_reg[84]/D
+ 86  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[85]/D
+ 87  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/static_addr_reg[19]/G   u_design/block_scan_inst/scan_master_reg[86]/D
+
+Source Clock: scan_phi_bar
+Destination Clock: scan_phi
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                           Depth  Exception            Source (From)                                  Destination (To)
+---  ------  --------  ------------------------------------  -----  -------------------  ---------------------------------------------  ----------------------------------------------
+  1  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[1]/G   u_design/block_scan_inst/scan_master_reg[0]/D
+  2  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[2]/G   u_design/block_scan_inst/scan_master_reg[1]/D
+  3  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[3]/G   u_design/block_scan_inst/scan_master_reg[2]/D
+  4  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[4]/G   u_design/block_scan_inst/scan_master_reg[3]/D
+  5  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[5]/G   u_design/block_scan_inst/scan_master_reg[4]/D
+  6  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[6]/G   u_design/block_scan_inst/scan_master_reg[5]/D
+  7  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[7]/G   u_design/block_scan_inst/scan_master_reg[6]/D
+  8  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[8]/G   u_design/block_scan_inst/scan_master_reg[7]/D
+  9  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[9]/G   u_design/block_scan_inst/scan_master_reg[8]/D
+ 10  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[10]/G  u_design/block_scan_inst/scan_master_reg[9]/D
+ 11  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[11]/G  u_design/block_scan_inst/scan_master_reg[10]/D
+ 12  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[12]/G  u_design/block_scan_inst/scan_master_reg[11]/D
+ 13  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[13]/G  u_design/block_scan_inst/scan_master_reg[12]/D
+ 14  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[14]/G  u_design/block_scan_inst/scan_master_reg[13]/D
+ 15  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[15]/G  u_design/block_scan_inst/scan_master_reg[14]/D
+ 16  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[16]/G  u_design/block_scan_inst/scan_master_reg[15]/D
+ 17  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[17]/G  u_design/block_scan_inst/scan_master_reg[16]/D
+ 18  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[18]/G  u_design/block_scan_inst/scan_master_reg[17]/D
+ 19  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[19]/G  u_design/block_scan_inst/scan_master_reg[18]/D
+ 20  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[20]/G  u_design/block_scan_inst/scan_master_reg[19]/D
+ 21  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[21]/G  u_design/block_scan_inst/scan_master_reg[20]/D
+ 22  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[22]/G  u_design/block_scan_inst/scan_master_reg[21]/D
+ 23  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[23]/G  u_design/block_scan_inst/scan_master_reg[22]/D
+ 24  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[24]/G  u_design/block_scan_inst/scan_master_reg[23]/D
+ 25  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[25]/G  u_design/block_scan_inst/scan_master_reg[24]/D
+ 26  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[26]/G  u_design/block_scan_inst/scan_master_reg[25]/D
+ 27  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[27]/G  u_design/block_scan_inst/scan_master_reg[26]/D
+ 28  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[28]/G  u_design/block_scan_inst/scan_master_reg[27]/D
+ 29  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[29]/G  u_design/block_scan_inst/scan_master_reg[28]/D
+ 30  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[30]/G  u_design/block_scan_inst/scan_master_reg[29]/D
+ 31  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[31]/G  u_design/block_scan_inst/scan_master_reg[30]/D
+ 32  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[32]/G  u_design/block_scan_inst/scan_master_reg[31]/D
+ 33  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[33]/G  u_design/block_scan_inst/scan_master_reg[32]/D
+ 34  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[34]/G  u_design/block_scan_inst/scan_master_reg[33]/D
+ 35  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[35]/G  u_design/block_scan_inst/scan_master_reg[34]/D
+ 36  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[36]/G  u_design/block_scan_inst/scan_master_reg[35]/D
+ 37  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[37]/G  u_design/block_scan_inst/scan_master_reg[36]/D
+ 38  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[38]/G  u_design/block_scan_inst/scan_master_reg[37]/D
+ 39  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[39]/G  u_design/block_scan_inst/scan_master_reg[38]/D
+ 40  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[40]/G  u_design/block_scan_inst/scan_master_reg[39]/D
+ 41  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[41]/G  u_design/block_scan_inst/scan_master_reg[40]/D
+ 42  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[42]/G  u_design/block_scan_inst/scan_master_reg[41]/D
+ 43  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[43]/G  u_design/block_scan_inst/scan_master_reg[42]/D
+ 44  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[44]/G  u_design/block_scan_inst/scan_master_reg[43]/D
+ 45  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[45]/G  u_design/block_scan_inst/scan_master_reg[44]/D
+ 46  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[46]/G  u_design/block_scan_inst/scan_master_reg[45]/D
+ 47  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[47]/G  u_design/block_scan_inst/scan_master_reg[46]/D
+ 48  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[48]/G  u_design/block_scan_inst/scan_master_reg[47]/D
+ 49  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[49]/G  u_design/block_scan_inst/scan_master_reg[48]/D
+ 50  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[50]/G  u_design/block_scan_inst/scan_master_reg[49]/D
+ 51  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[51]/G  u_design/block_scan_inst/scan_master_reg[50]/D
+ 52  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[52]/G  u_design/block_scan_inst/scan_master_reg[51]/D
+ 53  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[53]/G  u_design/block_scan_inst/scan_master_reg[52]/D
+ 54  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[54]/G  u_design/block_scan_inst/scan_master_reg[53]/D
+ 55  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[55]/G  u_design/block_scan_inst/scan_master_reg[54]/D
+ 56  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[56]/G  u_design/block_scan_inst/scan_master_reg[55]/D
+ 57  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[57]/G  u_design/block_scan_inst/scan_master_reg[56]/D
+ 58  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[58]/G  u_design/block_scan_inst/scan_master_reg[57]/D
+ 59  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[59]/G  u_design/block_scan_inst/scan_master_reg[58]/D
+ 60  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[60]/G  u_design/block_scan_inst/scan_master_reg[59]/D
+ 61  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[61]/G  u_design/block_scan_inst/scan_master_reg[60]/D
+ 62  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[62]/G  u_design/block_scan_inst/scan_master_reg[61]/D
+ 63  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[63]/G  u_design/block_scan_inst/scan_master_reg[62]/D
+ 64  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[64]/G  u_design/block_scan_inst/scan_master_reg[63]/D
+ 65  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[65]/G  u_design/block_scan_inst/scan_master_reg[64]/D
+ 66  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[66]/G  u_design/block_scan_inst/scan_master_reg[65]/D
+ 67  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[67]/G  u_design/block_scan_inst/scan_master_reg[66]/D
+ 68  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[68]/G  u_design/block_scan_inst/scan_master_reg[67]/D
+ 69  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[69]/G  u_design/block_scan_inst/scan_master_reg[68]/D
+ 70  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[70]/G  u_design/block_scan_inst/scan_master_reg[69]/D
+ 71  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[71]/G  u_design/block_scan_inst/scan_master_reg[70]/D
+ 72  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[72]/G  u_design/block_scan_inst/scan_master_reg[71]/D
+ 73  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[73]/G  u_design/block_scan_inst/scan_master_reg[72]/D
+ 74  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[74]/G  u_design/block_scan_inst/scan_master_reg[73]/D
+ 75  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[75]/G  u_design/block_scan_inst/scan_master_reg[74]/D
+ 76  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[76]/G  u_design/block_scan_inst/scan_master_reg[75]/D
+ 77  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[77]/G  u_design/block_scan_inst/scan_master_reg[76]/D
+ 78  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[78]/G  u_design/block_scan_inst/scan_master_reg[77]/D
+ 79  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[79]/G  u_design/block_scan_inst/scan_master_reg[78]/D
+ 80  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[80]/G  u_design/block_scan_inst/scan_master_reg[79]/D
+ 81  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[81]/G  u_design/block_scan_inst/scan_master_reg[80]/D
+ 82  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[82]/G  u_design/block_scan_inst/scan_master_reg[81]/D
+ 83  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[83]/G  u_design/block_scan_inst/scan_master_reg[82]/D
+ 84  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[84]/G  u_design/block_scan_inst/scan_master_reg[83]/D
+ 85  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[85]/G  u_design/block_scan_inst/scan_master_reg[84]/D
+ 86  CDC-13  Critical  1-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_slave_reg[86]/G  u_design/block_scan_inst/scan_master_reg[85]/D
+
+Source Clock: scan_phi
+Destination Clock: scan_phi_bar
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                               Depth  Exception            Source (From)                                     Destination (To)
+---  ------  --------  ----------------------------------------  -----  -------------------  ------------------------------------------------  -----------------------------------------------
+  1  CDC-14  Critical  Multi-bit CDC path on a non-FD primitive      0  Asynch Clock Groups  u_design/block_scan_inst/scan_master_reg[86:0]/G  u_design/block_scan_inst/scan_slave_reg[86:0]/D
+

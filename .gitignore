@@ -1,0 +1,13 @@
+# Vivado generated files and local archives
+.DS_Store
+__pycache__/
+*.pyc
+*.zip
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.dcp
+fpga/cgra_fpga/
+fpga/vivado_build/

@@ -1,0 +1,221 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Thu Nov  5 00:59:10 2026
+| Host              : DOW1059P06 running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type max -max_paths 1 -path_type full_clock_expanded -file N:/cgra-fpga-emulation/fpga/critical_path.rpt
+| Design            : fpga_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.136ns  (required time - arrival time)
+  Source:                 u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet_reg[25]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_fpga  {rise@0.000ns fall@4.999ns period=9.999ns})
+  Destination:            u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_clk_wiz_fpga  {rise@0.000ns fall@4.999ns period=9.999ns})
+  Path Group:             clk_out1_clk_wiz_fpga
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.999ns  (clk_out1_clk_wiz_fpga rise@9.999ns - clk_out1_clk_wiz_fpga rise@0.000ns)
+  Data Path Delay:        9.627ns  (logic 4.414ns (45.849%)  route 5.213ns (54.151%))
+  Logic Levels:           41  (CARRY8=10 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=2 LUT3=4 LUT4=2 LUT5=6 LUT6=9 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        -0.199ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.893ns = ( 13.892 - 9.999 ) 
+    Source Clock Delay      (SCD):    3.723ns
+    Clock Pessimism Removal (CPR):    -0.369ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.101ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.007ns (routing 0.679ns, distribution 1.328ns)
+  Clock Net Delay (Destination): 1.683ns (routing 0.618ns, distribution 1.065ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_fpga rise edge)
+                                                      0.000     0.000 r  <hidden>
+    AH18                                              0.000     0.000 r  clk_in1_p
+                         net (fo=0)                   0.100     0.100    u_clock/inst/clkin1_ibufds/I
+    HPIOBDIFFINBUF_X1Y36 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.525     0.625 r  u_clock/inst/clkin1_ibufds/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.050     0.675    u_clock/inst/clkin1_ibufds/OUT
+    AH18                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.675 r  u_clock/inst/clkin1_ibufds/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.323     0.998    u_clock/inst/clk_in1_clk_wiz_fpga_buf
+    BUFGCE_X1Y42         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.026 r  u_clock/inst/clkin1_bufg1/O
+                         net (fo=1, routed)           0.544     1.570    u_clock/inst/clk_in1_clk_wiz_fpga
+    MMCM_X1Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.127     1.443 r  u_clock/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.245     1.688    u_clock/inst/clk_out1_clk_wiz_fpga
+    BUFGCE_X1Y36         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.716 r  u_clock/inst/clkout1_buf/O
+    X1Y2 (CLOCK_ROOT)    net (fo=7959, routed)        2.007     3.723    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/clk_i
+    SLICE_X70Y133        FDRE                                         r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet_reg[25]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X70Y133        FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.079     3.802 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet_reg[25]/Q
+                         net (fo=21, routed)          0.385     4.187    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    DSP48E2_X7Y53        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[9]_A2_DATA[9])
+                                                      0.192     4.379 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     4.379    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    DSP48E2_X7Y53        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[9]_A2A1[9])
+                                                      0.076     4.455 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     4.455    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    DSP48E2_X7Y53        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[9]_U[11])
+                                                      0.505     4.960 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     4.960    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    DSP48E2_X7Y53        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[11]_U_DATA[11])
+                                                      0.047     5.007 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     5.007    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    DSP48E2_X7Y53        DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[11]_ALU_OUT[11])
+                                                      0.585     5.592 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     5.592    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    DSP48E2_X7Y53        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[11]_P[11])
+                                                      0.109     5.701 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=10, routed)          0.327     6.028    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X70Y126        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.148     6.176 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.022     6.198    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X70Y126        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[7])
+                                                      0.159     6.357 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.026     6.383    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X70Y127        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[5])
+                                                      0.077     6.460 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.143     6.603    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X70Y127        LUT5 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.125     6.728 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=50, routed)          0.354     7.083    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X71Y126        LUT5 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.051     7.134 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.155     7.289    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X71Y124        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.101     7.390 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=6, routed)           0.285     7.675    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y120        LUT4 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.051     7.726 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.007     7.733    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y120        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[4])
+                                                      0.067     7.800 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.125     7.925    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y121        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.124     8.049 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.143     8.192    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y122        LUT5 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.088     8.280 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.010     8.290    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y122        MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.057     8.347 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.000     8.347    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y122        MUXF8 (Prop_F8MUX_BOT_SLICEL_I0_O)
+                                                      0.026     8.373 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.175     8.548    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y123        LUT3 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.036     8.584 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.009     8.593    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y123        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     8.779 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.026     8.805    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y124        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     8.820 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.026     8.846    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y125        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     8.861 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.026     8.887    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X72Y126        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.056     8.943 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.243     9.186    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X73Y125        LUT2 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.149     9.335 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.016     9.351    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X73Y125        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[3])
+                                                      0.184     9.535 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=32, routed)          0.302     9.837    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X74Y123        LUT3 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.124     9.961 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.147    10.108    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X74Y122        LUT5 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.090    10.198 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.140    10.338    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y123        LUT5 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.123    10.461 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=22, routed)          0.177    10.639    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y126        LUT6 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050    10.689 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.088    10.777    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X74Y126        LUT4 (Prop_D6LUT_SLICEM_I3_O)
+                                                      0.037    10.814 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.025    10.839    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X74Y126        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163    11.002 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.026    11.028    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X74Y127        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116    11.144 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=4, routed)           0.173    11.317    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y127        LUT2 (Prop_F5LUT_SLICEL_I0_O)
+                                                      0.074    11.391 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.166    11.557    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y127        LUT6 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035    11.592 f  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.041    11.633    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLICE_X75Y127        LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.036    11.669 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/macUnit/U0/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.140    11.809    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/m_axis_result_tdata[14]
+    SLICE_X75Y130        LUT5 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051    11.860 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet[46]_i_9__0/O
+                         net (fo=1, routed)           0.085    11.945    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet[46]_i_9__0_n_0
+    SLICE_X75Y130        LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.051    11.996 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet[46]_i_3__7/O
+                         net (fo=1, routed)           0.301    12.297    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet[46]_i_3__7_n_0
+    SLICE_X69Y132        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.035    12.332 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet[46]_i_2__4/O
+                         net (fo=2, routed)           0.202    12.534    u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet_reg[30]_0
+    SLICE_X69Y135        LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050    12.584 r  u_design/cgra/pe_array/row_gen[1].col_gen[3].pe_inst/held_packet[46]_i_2__3/O
+                         net (fo=7, routed)           0.563    13.147    u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/north_in[2][3]_15[14]
+    SLICE_X65Y134        LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.036    13.183 f  u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet[14]_i_2__2/O
+                         net (fo=1, routed)           0.086    13.269    u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet[14]_i_2__2_n_0
+    SLICE_X65Y134        LUT6 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.035    13.304 r  u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet[14]_i_1__2/O
+                         net (fo=1, routed)           0.046    13.350    u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/p_1_in_0[14]
+    SLICE_X65Y134        FDRE                                         r  u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_fpga rise edge)
+                                                      9.999     9.999 r  <hidden>
+    AH18                                              0.000     9.999 r  clk_in1_p
+                         net (fo=0)                   0.079    10.078    u_clock/inst/clkin1_ibufds/I
+    HPIOBDIFFINBUF_X1Y36 DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.429    10.507 r  u_clock/inst/clkin1_ibufds/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.040    10.547    u_clock/inst/clkin1_ibufds/OUT
+    AH18                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000    10.547 r  u_clock/inst/clkin1_ibufds/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.286    10.833    u_clock/inst/clk_in1_clk_wiz_fpga_buf
+    BUFGCE_X1Y42         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024    10.857 r  u_clock/inst/clkin1_bufg1/O
+                         net (fo=1, routed)           0.483    11.340    u_clock/inst/clk_in1_clk_wiz_fpga
+    MMCM_X1Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.630    11.970 r  u_clock/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.215    12.185    u_clock/inst/clk_out1_clk_wiz_fpga
+    BUFGCE_X1Y36         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024    12.209 r  u_clock/inst/clkout1_buf/O
+    X1Y2 (CLOCK_ROOT)    net (fo=7959, routed)        1.683    13.892    u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/clk_i
+    SLICE_X65Y134        FDRE                                         r  u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet_reg[14]/C
+                         clock pessimism             -0.369    13.523    <hidden>
+                         clock uncertainty           -0.062    13.462    <hidden>
+    SLICE_X65Y134        FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025    13.487    u_design/cgra/pe_array/row_gen[0].col_gen[3].pe_inst/held_packet_reg[14]
+  -------------------------------------------------------------------
+                         required time                         13.487    <hidden>
+                         arrival time                         -13.350    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.136    <hidden>
+
+
+
+
